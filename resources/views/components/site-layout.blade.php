@@ -1,0 +1,47 @@
+@props(['title' => null])
+<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ $title ? $title.' · ' : '' }}{{ config('app.name') }}</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+</head>
+<body class="bg-gray-100 text-gray-800 min-h-screen flex flex-col">
+    <nav class="bg-gray-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center gap-4">
+            <a href="{{ route('movies.index') }}" class="text-xl font-bold">🎬 {{ config('app.name') }}</a>
+            <a href="{{ route('movies.index') }}" class="hover:text-amber-300">Catálogo</a>
+            <div class="ml-auto flex flex-wrap items-center gap-4 text-sm">
+                @auth
+                    <a href="{{ route('dashboard') }}" class="hover:text-amber-300">Mis valoraciones</a>
+                    @can('admin')
+                        <a href="{{ route('admin.peliculas.index') }}" class="hover:text-amber-300">Administrar</a>
+                    @endcan
+                    <a href="{{ route('profile.edit') }}" class="hover:text-amber-300">{{ auth()->user()->name }}</a>
+                    <form method="POST" action="{{ route('logout') }}">@csrf
+                        <button class="hover:text-amber-300">Salir</button>
+                    </form>
+                @else
+                    <a href="{{ route('login') }}" class="hover:text-amber-300">Entrar</a>
+                    <a href="{{ route('register') }}" class="hover:text-amber-300">Registrarse</a>
+                @endauth
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl w-full mx-auto px-4 py-8 flex-1">
+        @if (session('status'))
+            <div class="mb-6 rounded bg-green-100 border border-green-300 text-green-800 px-4 py-3">{{ session('status') }}</div>
+        @endif
+        @if ($errors->any())
+            <div class="mb-6 rounded bg-red-100 border border-red-300 text-red-800 px-4 py-3">
+                <ul class="list-disc ml-5">@foreach ($errors->all() as $e)<li>{{ $e }}</li>@endforeach</ul>
+            </div>
+        @endif
+        {{ $slot }}
+    </main>
+
+    <footer class="text-center text-sm text-gray-500 py-4">{{ config('app.name') }} · Proyecto Laravel</footer>
+</body>
+</html>

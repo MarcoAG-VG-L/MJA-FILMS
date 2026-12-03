@@ -1,29 +1,34 @@
 <?php
 
-use App\Http\Controllers\AuthController;
-use App\Http\Controllers\CatalogoController;
-use App\Http\Controllers\MiListaController;
+use App\Http\Controllers\Admin\MovieController as AdminMovieController;
+use App\Http\Controllers\MovieController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\RatingController;
 use Illuminate\Support\Facades\Route;
 
-Route::middleware('guest')->group(function () {
-    Route::get('/login', [AuthController::class, 'show'])->name('login');
-    Route::post('/login', [AuthController::class, 'login'])->name('login.store');
-});
+// Zona pública
+Route::get('/', [MovieController::class, 'index'])->name('movies.index');
+Route::get('/peliculas/{movie}', [MovieController::class, 'show'])->name('movies.show');
 
+// Zona de usuarios registrados
 Route::middleware('auth')->group(function () {
-    Route::get('/', [CatalogoController::class, 'inicio'])->name('inicio');
-    Route::get('/explorar', [CatalogoController::class, 'explorar'])->name('explorar');
-    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+    Route::get('/dashboard', fn () => view('dashboard', [
+        'ratings' => auth()->user()->ratings()->with('movie')->latest()->paginate(10),
+    ]))->name('dashboard');
 
-    // API del mismo sitio. Se mantiene en web.php para usar sesion y CSRF,
-    // sin tokens externos ni paquetes de autenticacion con base de datos.
-    Route::prefix('api')->group(function () {
-        Route::get('/inicio', [CatalogoController::class, 'datosInicio']);
-        Route::get('/peliculas', [CatalogoController::class, 'peliculas']);
-        Route::get('/generos', [CatalogoController::class, 'generos']);
-        Route::get('/mi-lista', [MiListaController::class, 'index']);
-        Route::post('/mi-lista/{id}', [MiListaController::class, 'store'])->whereNumber('id');
-        Route::delete('/mi-lista/{id}', [MiListaController::class, 'destroy'])->whereNumber('id');
-        Route::post('/mi-lista/{id}/alternar', [MiListaController::class, 'alternar'])->whereNumber('id');
-    });
+    Route::post('/peliculas/{movie}/valorar', [RatingController::class, 'store'])->name('ratings.store');
+    Route::delete('/valoraciones/{rating}', [RatingController::class, 'destroy'])->name('ratings.destroy');
+
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
+
+// Panel de administración
+Route::prefix('admin')->name('admin.')->middleware(['auth', 'can:admin'])->group(function () {
+    Route::resource('peliculas', AdminMovieController::class)
+        ->parameters(['peliculas' => 'movie'])
+        ->except('show');
+});
+
+require __DIR__.'/auth.php';
