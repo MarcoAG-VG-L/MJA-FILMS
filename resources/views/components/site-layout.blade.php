@@ -4,14 +4,17 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ $title ? $title.' · ' : '' }}{{ config('app.name') }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <script defer src="{{ asset('js/mja.js') }}"></script>
 </head>
 <body class="bg-gray-100 text-gray-800 min-h-screen flex flex-col">
     <nav class="bg-gray-900 text-white">
         <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center gap-4">
             <a href="{{ route('movies.index') }}" class="text-xl font-bold">🎬 {{ config('app.name') }}</a>
             <a href="{{ route('movies.index') }}" class="hover:text-amber-300">Catálogo</a>
+            <a href="{{ route('stats') }}" class="hover:text-amber-300">Estadísticas</a>
             <div class="ml-auto flex flex-wrap items-center gap-4 text-sm">
                 @auth
                     <a href="{{ route('dashboard') }}" class="hover:text-amber-300">Mis valoraciones</a>
@@ -31,14 +34,16 @@
     </nav>
 
     <main class="max-w-7xl w-full mx-auto px-4 py-8 flex-1">
-        @if (session('status'))
-            <div class="mb-6 rounded bg-green-100 border border-green-300 text-green-800 px-4 py-3">{{ session('status') }}</div>
-        @endif
-        @if ($errors->any())
-            <div class="mb-6 rounded bg-red-100 border border-red-300 text-red-800 px-4 py-3">
-                <ul class="list-disc ml-5">@foreach ($errors->all() as $e)<li>{{ $e }}</li>@endforeach</ul>
-            </div>
-        @endif
+        <div id="flash">
+            @if (session('status'))
+                <div class="mb-6 rounded bg-green-100 border border-green-300 text-green-800 px-4 py-3">{{ session('status') }}</div>
+            @endif
+            @if ($errors->any())
+                <div class="mb-6 rounded bg-red-100 border border-red-300 text-red-800 px-4 py-3">
+                    <ul class="list-disc ml-5">@foreach ($errors->all() as $e)<li>{{ $e }}</li>@endforeach</ul>
+                </div>
+            @endif
+        </div>
         {{ $slot }}
     </main>
 

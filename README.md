@@ -1,5 +1,7 @@
 # MJA-FILMS — Búsqueda y valoración de películas (Laravel)
 
+Incluye JavaScript propio en `public/js/mja.js` (se carga sin npm). Los estilos (Tailwind) sí requieren `npm run dev` o `npm run build`.
+
 Este paquete contiene **solo los archivos propios del proyecto** (modelos, migraciones,
 controladores, rutas, vistas, seeders y tests). Se aplican sobre una instalación limpia
 de Laravel + Breeze.
@@ -32,8 +34,11 @@ Abre http://127.0.0.1:8000
 
 ## Tests
 ```bash
-php artisan test
+php artisan test                      # todos (Feature + Unit)
+php artisan test --testsuite=Unit     # solo unitarios
 ```
+IMPORTANTE: antes de lanzarlos, descomenta en `phpunit.xml` las líneas
+`DB_CONNECTION=sqlite` y `DB_DATABASE=:memory:` para que los tests no borren tu base de datos real.
 
 ## Opcional
 En `.env` pon `APP_NAME=MJA-FILMS`, `APP_LOCALE=es` y `APP_FAKER_LOCALE=es_ES`.

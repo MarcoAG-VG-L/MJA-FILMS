@@ -5,7 +5,7 @@
             <div class="p-4 flex items-center justify-between gap-4">
                 <div>
                     <a href="{{ route('movies.show', $rating->movie) }}" class="font-semibold text-indigo-600 hover:underline">{{ $rating->movie->title }}</a>
-                    <span class="text-amber-500 ml-2">{{ str_repeat('★', $rating->score) }}</span>
+                    <span class="text-amber-500 ml-2">{{ star_string($rating->score) }}</span>
                     @if ($rating->comment)<p class="text-gray-600 text-sm">{{ $rating->comment }}</p>@endif
                 </div>
                 <span class="text-xs text-gray-400 whitespace-nowrap">{{ $rating->updated_at->format('d/m/Y') }}</span>

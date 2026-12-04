@@ -4,10 +4,13 @@ use App\Http\Controllers\Admin\MovieController as AdminMovieController;
 use App\Http\Controllers\MovieController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RatingController;
+use App\Http\Controllers\StatsController;
 use Illuminate\Support\Facades\Route;
 
 // Zona pública
 Route::get('/', [MovieController::class, 'index'])->name('movies.index');
+Route::get('/buscar', [MovieController::class, 'search'])->name('movies.search');
+Route::get('/estadisticas', [StatsController::class, 'index'])->name('stats');
 Route::get('/peliculas/{movie}', [MovieController::class, 'show'])->name('movies.show');
 
 // Zona de usuarios registrados

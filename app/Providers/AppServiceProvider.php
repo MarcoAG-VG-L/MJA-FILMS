@@ -10,15 +10,16 @@ class AppServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        //
+        // Funciones propias del proyecto (app/helpers.php)
+        require_once app_path('helpers.php');
     }
 
     public function boot(): void
     {
-        // Nombre de la web (afecta a la barra, títulos, footer y páginas de Breeze)
+        // Nombre de la web (afecta a barra, títulos, footer y páginas de Breeze)
         config(['app.name' => 'MJA-FILMS']);
 
-        // Permiso "admin": se usa en rutas con ->middleware('can:admin') y en vistas con @can('admin')
+        // Permiso "admin": ->middleware('can:admin') en rutas y @can('admin') en vistas
         Gate::define('admin', fn (User $user) => $user->is_admin);
     }
 }
