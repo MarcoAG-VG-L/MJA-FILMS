@@ -3,6 +3,8 @@
 
     <div class="bg-white rounded-lg shadow overflow-x-auto mb-8">
         <table class="w-full text-left">
+            {{-- MATRIZ: $matrix es un array de arrays. La fila 0 es la cabecera (<thead>) y las demás son datos.
+                 $i = número de fila, $row = array con las columnas de esa fila. --}}
             @foreach ($matrix as $i => $row)
                 @if ($i === 0)
                     <thead class="bg-gray-50 text-sm text-gray-500"><tr>

@@ -15,7 +15,9 @@ return new class extends Migration {
             $table->text('comment')->nullable();
             $table->timestamps();
 
-            // Un usuario solo puede valorar una vez cada película
+            // ÍNDICE ÚNICO: la combinación (user_id, movie_id) no puede repetirse.
+            // Así la base de datos garantiza UNA valoración por usuario y película,
+            // aunque falle alguna comprobación de la aplicación.
             $table->unique(['user_id', 'movie_id']);
         });
     }
